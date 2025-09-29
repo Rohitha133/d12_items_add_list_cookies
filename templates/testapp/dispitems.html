@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Display Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container" align="center">
+    <h1>Shopping Cart</h1>
+    <br>
+    <a href="/add" class="list">Add Items</a>
+    <br><br>
+    {% if request.COOKIES %}
+    <table class="table table-dark">
+        <thead>
+            <th>Item Name</th>
+            <th>Quantity</th>
+        </thead>
+        <tbody>
+        {% for key,value in request.COOKIES.items %}
+            {% if key != 'csrftoken' %}
+                <tr>
+                    <td>{{key}}</td>
+                    <td>{{value}}</td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No items in the shopping cart</p>
+    {% endif %}
+    </div>
+</body>
+</html>
